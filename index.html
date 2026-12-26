@@ -301,6 +301,37 @@
       .ts-step { height: 30px; font-size: 12px; letter-spacing: 0; }
       .hire-header { flex-wrap: wrap; }
     }
+    /* ===== Por empezar ===== */
+    .pe-tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
+    .pe-tile { background: white; border: 1px solid var(--gray-200); border-radius: 12px; padding: 12px 16px; display: flex; align-items: center; gap: 12px; cursor: pointer; font-family: inherit; text-align: left; color: inherit; box-shadow: var(--shadow); }
+    .pe-tile b { font-size: 28px; font-weight: 800; line-height: 1; }
+    .pe-tile span { font-size: 13px; font-weight: 600; color: var(--gray-600); line-height: 1.25; }
+    .pe-group { background: white; border-radius: 14px; box-shadow: var(--shadow); margin-bottom: 16px; overflow: hidden; scroll-margin-top: 80px; }
+    .pe-head { padding: 13px 18px; font-size: 14px; font-weight: 800; border-left: 4px solid var(--gray-300); display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+    .pe-head small { font-size: 12px; font-weight: 500; color: var(--gray-500); }
+    .pe-row { display: grid; grid-template-columns: 190px 96px 150px 150px 1fr 118px 14px; gap: 12px; align-items: center; padding: 11px 18px; border-top: 1px solid var(--gray-100); cursor: pointer; font-size: 13px; }
+    .pe-row:active { background: var(--gray-50); }
+    .pe-name { font-weight: 700; font-size: 14px; }
+    .pe-last { color: var(--gray-600); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .pe-tel { font-weight: 700; color: #1d4ed8; text-decoration: none; white-space: nowrap; }
+    .pe-go { color: var(--gray-400); font-weight: 700; }
+    .pe-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px; }
+    .pe-acts .btn { padding: 11px 8px; white-space: nowrap; display: flex; align-items: center; justify-content: center; text-decoration: none; text-align: center; }
+    .pe-form { background: var(--gray-50); border: 1px solid var(--gray-200); border-radius: 12px; padding: 14px; margin-bottom: 16px; }
+    .pe-log { border-left: 2px solid var(--gray-200); padding-left: 14px; margin-bottom: 18px; }
+    .pe-log div { margin-bottom: 12px; font-size: 14px; line-height: 1.45; white-space: pre-wrap; }
+    .pe-log small { display: block; font-size: 12px; color: var(--gray-500); font-weight: 600; }
+    @media (hover: hover) { .pe-row:hover { background: var(--gray-50); } .pe-tile:hover { border-color: var(--primary); } }
+    @media (max-width: 900px) {
+      .pe-tiles { grid-template-columns: 1fr 1fr; gap: 8px; }
+      .pe-tile { padding: 10px 12px; gap: 10px; } .pe-tile b { font-size: 24px; }
+      .pe-row { grid-template-columns: 1fr auto; gap: 3px 10px; padding: 12px 16px; }
+      .pe-row .pe-date { grid-column: 1; grid-row: 2; } .pe-row .pe-loc { grid-column: 2; grid-row: 1; justify-self: end; }
+      .pe-row .pe-who { display: none; } .pe-row .pe-go { display: none; }
+      .pe-row .pe-tel { grid-column: 2; grid-row: 2; justify-self: end; min-height: 40px; display: flex; align-items: center; font-size: 14px; }
+      .pe-row .pe-last { grid-column: 1 / -1; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+      .view-tabs { overflow-x: auto; scrollbar-width: none; } .view-tab { white-space: nowrap; }
+    }
   </style>
 </head>
 <body>
@@ -344,6 +375,7 @@
     <div class="container" style="padding-bottom:0;">
       <div class="view-tabs">
         <button class="view-tab active" data-view="interviews" onclick="switchView('interviews')">Entrevistas</button>
+        <button class="view-tab" data-view="pend" onclick="switchView('pend')">Por empezar <span id="pe-count"></span></button>
         <button class="view-tab" data-view="lifecycle" onclick="switchView('lifecycle')">Post-hire (45d)</button>
       </div>
     </div>
@@ -468,6 +500,20 @@
       </div>
     </div>
 
+    <!-- ========== POR EMPEZAR ========== -->
+    <div class="container" id="view-pend" style="display:none;">
+      <div class="filters">
+        <div class="filter-group" id="pe-loc-filter">
+          <button class="filter-tab active" data-loc="all">Ambas tiendas</button>
+          <button class="filter-tab" data-loc="Orlando">Orlando</button>
+          <button class="filter-tab" data-loc="Kissimmee">Kissimmee</button>
+        </div>
+        <button class="btn btn-primary" onclick="openAddHireModal(true)" style="margin-left:auto;">+ Agregar persona</button>
+      </div>
+      <div class="pe-tiles" id="pe-tiles"></div>
+      <div id="pe-groups"><div class="empty">Cargando…</div></div>
+    </div>
+
     <!-- ========== LIFECYCLE VIEW ========== -->
     <div class="container" id="view-lifecycle" style="display:none;">
       <div class="filters">
@@ -513,7 +559,8 @@
             <option>Kissimmee</option>
           </select>
         </div>
-        <div class="field"><label class="field-label">Fecha de contratación</label><input type="date" id="ah-date" class="field-input"></div>
+        <div class="field"><label class="field-label">Teléfono</label><input type="tel" id="ah-phone" class="field-input" placeholder="(407) 555-1234" inputmode="tel"></div>
+        <div class="field"><label class="field-label">Día en que empieza <span style="color:var(--gray-400); font-weight:500; text-transform:none;">(vacío si todavía no hay fecha)</span></label><input type="date" id="ah-date" class="field-input"></div>
         <div class="field"><label class="field-label">Hiring manager</label><input type="text" id="ah-manager" class="field-input" placeholder="Nombre del manager"></div>
         <div class="field"><label class="field-label">Vincular a entrevista (opcional)</label>
           <select id="ah-link" class="field-select"><option value="">Sin vincular</option></select>
@@ -523,6 +570,20 @@
           <button class="btn btn-primary" onclick="submitAddHire()">Crear hire</button>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- Por empezar: ficha -->
+  <div class="drawer-overlay" id="pe-drawer" onclick="if(event.target.id==='pe-drawer') closePend()">
+    <div class="drawer">
+      <div class="drawer-header">
+        <div>
+          <div style="font-size:18px; font-weight:800;" id="pe-d-name">—</div>
+          <div style="font-size:13px; color:var(--gray-500);" id="pe-d-meta">—</div>
+        </div>
+        <button class="drawer-close" onclick="closePend()">Cerrar</button>
+      </div>
+      <div class="drawer-body" id="pe-d-body"></div>
     </div>
   </div>
 
@@ -606,6 +667,8 @@
     let currentUser = null;
     let allScorecards = [];
     let allHires = [];
+    let allPend = [];
+    let peFilterLoc = 'all';
     let filterPeriod = 'all';
     let filterLoc = 'all';
     let filterVerdict = 'all';
@@ -851,10 +914,14 @@
           fetch(`${SUPA_URL}/rest/v1/ar_new_hire_lifecycle?select=*&order=hire_date.desc`, { headers: SUPA_HEADERS })
         ]);
         allScorecards = await scRes.json();
-        allHires = await hRes.json();
+        const hires = await hRes.json();
+        const esPend = h => h.status === 'por_empezar' || h.status === 'no_empezo';
+        allHires = hires.filter(h => !esPend(h));
+        allPend = hires.filter(esPend);
         document.getElementById('last-refresh').textContent = 'Actualizado ' + new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
         renderAll();
         renderLifecycle();
+        renderPend();
       } catch (e) {
         document.getElementById('candidates-tbody').innerHTML = `<tr><td colspan="8" class="empty">Error cargando: ${e.message}</td></tr>`;
       }
@@ -864,6 +931,7 @@
       currentView = view;
       document.querySelectorAll('.view-tab').forEach(b => b.classList.toggle('active', b.dataset.view === view));
       document.getElementById('view-interviews').style.display = view === 'interviews' ? '' : 'none';
+      document.getElementById('view-pend').style.display = view === 'pend' ? '' : 'none';
       document.getElementById('view-lifecycle').style.display = view === 'lifecycle' ? '' : 'none';
     }
 
@@ -885,6 +953,12 @@
         b.classList.add('active');
         filterVerdict = b.dataset.verdict;
         renderAll();
+      }));
+      document.querySelectorAll('#pe-loc-filter .filter-tab').forEach(b => b.addEventListener('click', () => {
+        document.querySelectorAll('#pe-loc-filter .filter-tab').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        peFilterLoc = b.dataset.loc;
+        renderPend();
       }));
       // Lifecycle filters
       document.querySelectorAll('#lc-loc-filter .filter-tab').forEach(b => b.addEventListener('click', () => {
@@ -1340,6 +1414,12 @@
               </div>
             `;
           }
+          const pend = allPend.find(h => h.scorecard_id === r.id);
+          if (pend) {
+            return `
+              <button onclick="closeDrawer(); openPend('${pend.id}')" class="btn btn-primary btn-full" style="margin-top:18px;">${pend.status === 'no_empezo' ? 'No empezó' : pend.hire_date ? 'Empieza el ' + fechaCorta(pend.hire_date) : 'Aprobado, falta la fecha'} · ver seguimiento</button>
+            `;
+          }
           if (getVerdictClass(r.total_score) !== 'fail') {
             return `
               <button onclick="quickHireFromScorecard('${r.id}', '${escapeAttr(r.candidate_name)}', '${r.location}')"
@@ -1394,6 +1474,127 @@
     }
 
     // ============== LIFECYCLE ==============
+    // ============== POR EMPEZAR ==============
+    const fechaCorta = iso => iso ? new Date(iso + 'T12:00:00').toLocaleDateString('es-US', { weekday: 'long', day: 'numeric', month: 'long' }) : '';
+    const telLindo = t => t && t.length === 10 ? `${t.slice(0,3)}-${t.slice(3,6)}-${t.slice(6)}` : (t || '');
+    const enDias = n => { const d = new Date(todayISO() + 'T12:00:00'); d.setDate(d.getDate() + n); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
+    const PE_GRUPOS = [
+      { key: 'pasada',  tile: 'La fecha ya pasó',        head: 'La fecha ya pasó y no han empezado', sub: 'Llamar hoy y anotar qué pasó', color: 'var(--red)' },
+      { key: 'semana',  tile: 'Empiezan en 7 días',      head: 'Empiezan en los próximos 7 días', sub: 'Confirmar un día antes', color: 'var(--green)' },
+      { key: 'luego',   tile: 'Empiezan más adelante',   head: 'Empiezan más adelante', sub: '', color: 'var(--blue)' },
+      { key: 'sin',     tile: 'Aprobados sin fecha',     head: 'Aprobados sin fecha', sub: 'Llamar para fijar el día', color: 'var(--yellow)' },
+      { key: 'no',      tile: '',                        head: 'No van a empezar', sub: '', color: 'var(--gray-300)' }
+    ];
+    function peGrupo(h) {
+      if (h.status === 'no_empezo') return 'no';
+      if (!h.hire_date) return 'sin';
+      if (h.hire_date < todayISO()) return 'pasada';
+      return h.hire_date <= enDias(7) ? 'semana' : 'luego';
+    }
+    function peScore(h) { const s = allScorecards.find(x => x.id === h.scorecard_id); return s ? s.total_score : null; }
+    function renderPend() {
+      const rows = allPend.filter(h => peFilterLoc === 'all' || h.location === peFilterLoc)
+        .sort((a, b) => (a.hire_date || '9').localeCompare(b.hire_date || '9') || a.candidate_name.localeCompare(b.candidate_name));
+      const by = {}; rows.forEach(h => (by[peGrupo(h)] = by[peGrupo(h)] || []).push(h));
+      if (by.pasada) by.pasada.reverse();
+      const n = allPend.filter(h => h.status === 'por_empezar').length;
+      document.getElementById('pe-count').textContent = n ? `(${n})` : '';
+      document.getElementById('pe-tiles').innerHTML = PE_GRUPOS.filter(g => g.tile).map(g => `
+        <button class="pe-tile" onclick="const e=document.getElementById('pe-g-${g.key}'); if(e) e.scrollIntoView({behavior:'smooth'})"><b style="color:${g.color}">${(by[g.key] || []).length}</b><span>${g.tile}</span></button>`).join('');
+      document.getElementById('pe-groups').innerHTML = PE_GRUPOS.filter(g => (by[g.key] || []).length).map(g => `
+        <div class="pe-group" id="pe-g-${g.key}">
+          <div class="pe-head" style="border-left-color:${g.color}">${g.head} ${g.sub ? `<small>${g.sub}</small>` : ''}</div>
+          ${by[g.key].map(h => {
+            const log = h.seguimiento || [], u = log[log.length - 1], sc = peScore(h);
+            return `<div class="pe-row" onclick="openPend('${h.id}')">
+              <div class="pe-name">${escapeHtml(h.candidate_name)}</div>
+              <div class="pe-loc"><span class="pill ${h.location === 'Orlando' ? 'loc-orl' : 'loc-kis'}">${escapeHtml(h.location)}</span></div>
+              <div class="pe-date">${h.hire_date ? fechaCorta(h.hire_date) : 'Sin fecha'}</div>
+              <div class="pe-who">${escapeHtml((h.hiring_manager || '').split(' ')[0])}${sc !== null ? ` · ${sc} de 50` : ' · sin evaluación'}</div>
+              <div class="pe-last">${u ? escapeHtml(u.txt) : ''}</div>
+              ${h.phone ? `<a class="pe-tel" href="tel:+1${escapeAttr(h.phone)}" onclick="event.stopPropagation()">${telLindo(escapeHtml(h.phone))}</a>` : '<span></span>'}
+              <span class="pe-go">›</span>
+            </div>`; }).join('')}
+        </div>`).join('') || '<div class="empty">Nadie por empezar en esta tienda</div>';
+    }
+
+    let currentPendId = null;
+    function openPend(id) {
+      const h = allPend.find(x => x.id === id);
+      if (!h) return;
+      currentPendId = id;
+      pintarPend(h);
+      document.getElementById('pe-drawer').classList.add('show');
+    }
+    function closePend() { document.getElementById('pe-drawer').classList.remove('show'); currentPendId = null; }
+    function pintarPend(h) {
+      const sc = allScorecards.find(x => x.id === h.scorecard_id);
+      const notas = sc ? (sc.notes || '').replace(/^☎[^\n]*\n(———\n)?/, '').trim() : '';
+      document.getElementById('pe-d-name').textContent = h.candidate_name;
+      document.getElementById('pe-d-meta').textContent = `${h.location} · ${h.status === 'no_empezo' ? 'No va a empezar' : h.hire_date ? 'Empieza el ' + fechaCorta(h.hire_date) : 'Sin fecha'}${h.hiring_manager ? ' · lo aprobó ' + h.hiring_manager : ''}`;
+      document.getElementById('pe-d-body').innerHTML = `
+        <div class="pe-acts">
+          ${h.phone ? `<a class="btn" style="background:#eff6ff; color:#1d4ed8;" href="tel:+1${escapeAttr(h.phone)}">Llamar ${telLindo(escapeHtml(h.phone))}</a>` : ''}
+          ${h.contact_id ? `<a class="btn btn-ghost" target="_blank" rel="noopener" href="https://app.gohighlevel.com/v2/location/ez4QcQYqIRKvgT8fIQ22/contacts/detail/${escapeAttr(h.contact_id)}">Abrir en el CRM</a>` : ''}
+        </div>
+        <div class="pe-form">
+          <label class="field-label" for="pe-nota">Qué pasó</label>
+          <textarea id="pe-nota" rows="2" class="field-input" style="resize:vertical;" placeholder="Hablé con la persona y confirma que viene el lunes…"></textarea>
+          <div style="display:flex; gap:8px; align-items:end; margin-top:10px; flex-wrap:wrap;">
+            <div style="flex:1; min-width:150px;"><label class="field-label" for="pe-fecha">Día en que empieza</label><input type="date" id="pe-fecha" class="field-input" value="${h.hire_date || ''}"></div>
+            <button class="btn btn-primary" onclick="guardarPend(this)">Guardar</button>
+          </div>
+        </div>
+        <div class="pe-acts">
+          <button class="btn" style="background:var(--green); color:white;" onclick="empezoPend(this)">Ya empezó</button>
+          ${h.status === 'no_empezo' ? '' : `<button class="btn" style="background:#fef2f2; color:var(--red);" onclick="noEmpiezaPend(this)">No va a empezar</button>`}
+        </div>
+        <div class="field-label">Seguimiento</div>
+        <div class="pe-log">${(h.seguimiento || []).slice().reverse().map(x => `<div><small>${new Date(x.at).toLocaleDateString('es-US', { day: 'numeric', month: 'long' })} · ${escapeHtml(x.by || '')}</small>${escapeHtml(x.txt)}</div>`).join('') || '<div>Sin notas todavía</div>'}</div>
+        ${sc ? `<div class="field-label">Evaluación de la entrevista · ${sc.total_score} de 50</div>
+          <div style="font-size:14px; line-height:1.5; white-space:pre-wrap; color:var(--gray-700);">${escapeHtml(notas)}</div>
+          <button class="btn btn-ghost btn-full" style="margin-top:12px;" onclick="closePend(); openDrawer('${sc.id}')">Ver las respuestas</button>` : '<div style="font-size:14px; color:var(--gray-500);">El manager no llenó el formulario de la entrevista.</div>'}
+      `;
+    }
+    // Se vuelve a leer la fila antes de guardar para no pisar una nota que otra persona acaba de poner.
+    async function patchPend(btn, patch, txt) {
+      const id = currentPendId; if (!id) return;
+      const antes = btn.textContent; btn.disabled = true; btn.textContent = 'Guardando…';
+      try {
+        const url = `${SUPA_URL}/rest/v1/ar_new_hire_lifecycle?id=eq.${id}`;
+        const g = await fetch(url + '&select=seguimiento', { headers: SUPA_HEADERS });
+        const fila = g.ok ? (await g.json())[0] : null;
+        if (!fila) throw new Error('no se pudo leer; vuelve a entrar al tablero');
+        const body = { ...patch, updated_at: new Date().toISOString(), updated_by: currentUser };
+        if (txt) body.seguimiento = [...(fila.seguimiento || []), { at: new Date().toISOString(), by: currentUser, txt }];
+        const r = await fetch(url, { method: 'PATCH', headers: { ...SUPA_HEADERS, Prefer: 'return=representation' }, body: JSON.stringify(body) });
+        if (!r.ok) throw new Error(await r.text());
+        const h = (await r.json())[0];
+        if (!h) throw new Error('no se guardó; vuelve a entrar al tablero');
+        await refresh();
+        if (h.status === 'por_empezar') pintarPend(h); else closePend();
+      } catch (e) { alert('No se guardó: ' + (e.message || e)); btn.disabled = false; btn.textContent = antes; }
+    }
+    const notaPend = () => document.getElementById('pe-nota').value.trim();
+    function guardarPend(btn) {
+      const h = allPend.find(x => x.id === currentPendId), f = document.getElementById('pe-fecha').value || null, n = notaPend();
+      const cambio = f !== (h.hire_date || null);
+      if (!n && !cambio) { document.getElementById('pe-nota').focus(); return; }
+      const partes = [n, cambio ? (f ? 'Empieza el ' + fechaCorta(f) : 'Queda sin fecha') : ''].filter(Boolean);
+      const patch = { hire_date: f }; if (cambio && f) patch.status = 'por_empezar';
+      patchPend(btn, patch, partes.join('\n'));
+    }
+    function empezoPend(btn) {
+      const f = document.getElementById('pe-fecha').value, d = f && f <= todayISO() ? f : todayISO();
+      if (!confirm(`¿Empezó el ${fechaCorta(d)}? Pasa a la pestaña de los primeros 45 días.`)) return;
+      patchPend(btn, { status: 'active', hire_date: d }, [notaPend(), 'Empezó a trabajar el ' + fechaCorta(d)].filter(Boolean).join('\n'));
+    }
+    function noEmpiezaPend(btn) {
+      const n = notaPend();
+      if (!n) { document.getElementById('pe-nota').focus(); document.getElementById('pe-nota').placeholder = 'Escribe primero por qué no va a empezar'; return; }
+      patchPend(btn, { status: 'no_empezo' }, 'No va a empezar: ' + n);
+    }
+
     function daysBetween(start, end) {
       const a = new Date(start + 'T00:00:00'); const b = end ? new Date(end + 'T00:00:00') : new Date();
       return Math.floor((b - a) / 86400000);
@@ -1517,10 +1718,11 @@
     }
 
     // ============== ADD HIRE MODAL ==============
-    function openAddHireModal() {
+    function openAddHireModal(sinFecha) {
+      document.getElementById('ah-phone').value = '';
       document.getElementById('ah-name').value = '';
       document.getElementById('ah-loc').value = '';
-      document.getElementById('ah-date').value = todayISO();
+      document.getElementById('ah-date').value = sinFecha === true ? '' : todayISO();
       document.getElementById('ah-manager').value = currentUser || '';
       refreshScorecardLinkOptions();
       document.getElementById('add-hire-overlay').classList.add('show');
@@ -1531,7 +1733,7 @@
       const sel = document.getElementById('ah-link');
       if (!sel) return;
       // Only show passed scorecards not already linked to a hire
-      const linkedIds = new Set(allHires.map(h => h.scorecard_id).filter(Boolean));
+      const linkedIds = new Set([...allHires, ...allPend].map(h => h.scorecard_id).filter(Boolean));
       const candidates = allScorecards
         .filter(s => getVerdictClass(s.total_score) !== 'fail')
         .filter(s => !linkedIds.has(s.id))
@@ -1553,11 +1755,16 @@
       const date = document.getElementById('ah-date').value;
       const mgr = document.getElementById('ah-manager').value.trim();
       const linkId = document.getElementById('ah-link').value || null;
-      if (!name || !loc || !date) { alert('Completa nombre, locación y fecha'); return; }
+      if (!name || !loc) { alert('Completa nombre y locación'); return; }
+      const tel = document.getElementById('ah-phone').value.replace(/\D/g, '').slice(-10);
+      const porEmpezar = !date || date > todayISO();
       const body = {
         candidate_name: name,
         location: loc,
-        hire_date: date,
+        hire_date: date || null,
+        status: porEmpezar ? 'por_empezar' : 'active',
+        phone: tel.length === 10 ? tel : null,
+        seguimiento: [{ at: new Date().toISOString(), by: currentUser, txt: date ? 'Agregado a la lista. Empieza el ' + fechaCorta(date) : 'Agregado a la lista, falta la fecha' }],
         hiring_manager: mgr || null,
         scorecard_id: linkId,
         created_by: currentUser,
@@ -1572,7 +1779,7 @@
         if (!res.ok) throw new Error(await res.text());
         closeAddHireModal();
         await refresh();
-        switchView('lifecycle');
+        switchView(porEmpezar ? 'pend' : 'lifecycle');
       } catch (e) { alert('Error: ' + e.message); }
     }
 
