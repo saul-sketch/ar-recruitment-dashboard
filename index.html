@@ -162,11 +162,11 @@
     .breakdown-score { font-size: 18px; font-weight: 800; min-width: 40px; text-align: right; }
 
     /* Bar chart simple */
-    .bar-row { display: grid; grid-template-columns: 100px 1fr 40px; gap: 10px; align-items: center; padding: 6px 0; font-size: 13px; }
+    .bar-row { display: grid; grid-template-columns: 120px 1fr auto; gap: 10px; align-items: center; padding: 6px 0; font-size: 13px; }
     .bar-row .lbl { color: var(--gray-700); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .bar-row .bar-track { background: var(--gray-100); height: 18px; border-radius: 9px; overflow: hidden; }
     .bar-row .bar-fill { height: 100%; border-radius: 9px; transition: width 0.4s ease; }
-    .bar-row .val { font-weight: 700; text-align: right; font-size: 12px; }
+    .bar-row .val { font-weight: 700; text-align: right; font-size: 12px; white-space: nowrap; min-width: 122px; }
 
     @media (max-width: 640px) {
       .container { padding: 16px 14px 32px; }
@@ -302,7 +302,21 @@
       .hire-header { flex-wrap: wrap; }
     }
     /* ===== Por empezar ===== */
-    .pe-tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
+    .periodo { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .pe-fechas { display: flex; gap: 10px; } .pe-fechas label { font-size: 13px; font-weight: 600; color: var(--gray-600); display: flex; align-items: center; gap: 6px; }
+    .pe-fechas .field-input { width: 150px; padding: 7px 10px; font-size: 14px; }
+    #ci-busca { width: 230px; padding: 8px 12px; font-size: 14px; margin-left: auto; }
+    .pe-tiles.ci-tiles { grid-template-columns: repeat(7, 1fr); gap: 10px; }
+    .ci-tiles .pe-tile { padding: 10px 12px; gap: 9px; } .ci-tiles .pe-tile b { font-size: 24px; } .pe-tile.sel { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); }
+    .ci-tit { font-size: 15px; font-weight: 800; margin: 20px 2px 10px; }
+    details.pe-group { margin-bottom: 10px; } details.pe-group > summary { cursor: pointer; list-style: none; } details.pe-group > summary::-webkit-details-marker { display: none; }
+    details.pe-group > summary::after { content: '›'; margin-left: auto; color: var(--gray-400); font-weight: 700; } details.pe-group[open] > summary::after { transform: rotate(90deg); }
+    .pe-row.ci-row { grid-template-columns: 74px 190px 90px 96px 150px 1fr 104px 14px; }
+    .ci-hora { font-weight: 600; color: var(--gray-600); white-space: nowrap; } .ci-con { color: var(--gray-600); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ci-res { display: flex; gap: 6px; } .ci-res button { border: none; border-radius: 8px; padding: 6px 10px; font: 700 12px inherit; font-family: inherit; cursor: pointer; white-space: nowrap; }
+    .ci-si { background: #d1fae5; color: #065f46; } .ci-no { background: #fee2e2; color: #991b1b; }
+    .pill.ci-gris { background: var(--gray-100); color: var(--gray-600); } .pill.ci-emp { background: #f3e8ff; color: #6b21a8; }
+    .pe-tiles { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 18px; }
     .pe-tile { background: white; border: 1px solid var(--gray-200); border-radius: 12px; padding: 12px 16px; display: flex; align-items: center; gap: 12px; cursor: pointer; font-family: inherit; text-align: left; color: inherit; box-shadow: var(--shadow); }
     .pe-tile b { font-size: 28px; font-weight: 800; line-height: 1; }
     .pe-tile span { font-size: 13px; font-weight: 600; color: var(--gray-600); line-height: 1.25; }
@@ -323,13 +337,17 @@
     .pe-log small { display: block; font-size: 12px; color: var(--gray-500); font-weight: 600; }
     @media (hover: hover) { .pe-row:hover { background: var(--gray-50); } .pe-tile:hover { border-color: var(--primary); } }
     @media (max-width: 900px) {
-      .pe-tiles { grid-template-columns: 1fr 1fr; gap: 8px; }
+      .pe-tiles, .pe-tiles.ci-tiles { grid-template-columns: 1fr 1fr; gap: 8px; }
+      .periodo { width: 100%; } .pe-fechas { width: 100%; } .pe-fechas label { flex: 1; flex-direction: column; align-items: stretch; gap: 3px; } .pe-fechas .field-input, #ci-busca { width: 100%; font-size: 16px; }
       .pe-tile { padding: 10px 12px; gap: 10px; } .pe-tile b { font-size: 24px; }
       .pe-row { grid-template-columns: 1fr auto; gap: 3px 10px; padding: 12px 16px; }
       .pe-row .pe-date { grid-column: 1; grid-row: 2; } .pe-row .pe-loc { grid-column: 2; grid-row: 1; justify-self: end; }
       .pe-row .pe-who { display: none; } .pe-row .pe-go { display: none; }
       .pe-row .pe-tel { grid-column: 2; grid-row: 2; justify-self: end; min-height: 40px; display: flex; align-items: center; font-size: 14px; }
       .pe-row .pe-last { grid-column: 1 / -1; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+      .pe-row.ci-row { grid-template-columns: auto 1fr auto; } .ci-row .pe-name { grid-column: 1 / 3; grid-row: 1; } .ci-row .pe-loc, .ci-row .pe-tel { grid-column: 3 !important; } .ci-row .ci-hora { grid-column: 1; grid-row: 2; } .ci-row .ci-con { display: none; }
+      .ci-row .ci-res { grid-column: 2; grid-row: 2; } .ci-row .ci-res button { min-height: 40px; padding: 8px 10px; font-size: 13px; } .ci-row .pe-last { grid-column: 1 / -1; grid-row: 3; } .ci-row .pe-last:empty { display: none; }
+      .periodo .filter-group { flex-wrap: wrap; width: 100%; }
       .view-tabs { overflow-x: auto; scrollbar-width: none; } .view-tab { white-space: nowrap; }
     }
   </style>
@@ -374,32 +392,40 @@
 
     <div class="container" style="padding-bottom:0;">
       <div class="view-tabs">
-        <button class="view-tab active" data-view="interviews" onclick="switchView('interviews')">Entrevistas</button>
+        <button class="view-tab active" data-view="citas" onclick="switchView('citas')">Citas</button>
+        <button class="view-tab" data-view="interviews" onclick="switchView('interviews')">Entrevistas</button>
         <button class="view-tab" data-view="pend" onclick="switchView('pend')">Por empezar <span id="pe-count"></span></button>
-        <button class="view-tab" data-view="lifecycle" onclick="switchView('lifecycle')">Post-hire (45d)</button>
+        <button class="view-tab" data-view="lifecycle" onclick="switchView('lifecycle')">Primeros 45 días</button>
       </div>
     </div>
 
-    <div class="container" id="view-interviews">
+    <!-- ========== CITAS ========== -->
+    <div class="container" id="view-citas">
       <div class="filters">
-        <span class="filter-label">Periodo</span>
-        <div class="filter-group" id="period-filter">
-          <button class="filter-tab" data-period="7">Últ. 7d</button>
-          <button class="filter-tab" data-period="30">Últ. 30d</button>
-          <button class="filter-tab" data-period="90">Últ. 90d</button>
-          <button class="filter-tab active" data-period="all">Todo</button>
-        </div>
-        <span class="filter-label">Locación</span>
-        <div class="filter-group" id="loc-filter">
-          <button class="filter-tab active" data-loc="all">Ambas</button>
+        <div class="periodo"></div>
+        <div class="filter-group" id="ci-loc-filter">
+          <button class="filter-tab active" data-loc="all">Ambas tiendas</button>
           <button class="filter-tab" data-loc="Orlando">Orlando</button>
           <button class="filter-tab" data-loc="Kissimmee">Kissimmee</button>
         </div>
-        <span class="filter-label">Verdict</span>
+        <input type="search" id="ci-busca" class="field-input" placeholder="Buscar nombre o teléfono" oninput="renderCitas()">
+      </div>
+      <div class="pe-tiles ci-tiles" id="ci-tiles"></div>
+      <div id="ci-dias"><div class="empty">Cargando…</div></div>
+    </div>
+
+    <div class="container" id="view-interviews" style="display:none;">
+      <div class="filters">
+        <div class="periodo"></div>
+        <div class="filter-group" id="loc-filter">
+          <button class="filter-tab active" data-loc="all">Ambas tiendas</button>
+          <button class="filter-tab" data-loc="Orlando">Orlando</button>
+          <button class="filter-tab" data-loc="Kissimmee">Kissimmee</button>
+        </div>
         <div class="filter-group" id="verdict-filter">
-          <button class="filter-tab active" data-verdict="all">Todos</button>
+          <button class="filter-tab active" data-verdict="all">Todos los puntajes</button>
           <button class="filter-tab" data-verdict="pass">Aprobados</button>
-          <button class="filter-tab" data-verdict="borderline">Borderline</button>
+          <button class="filter-tab" data-verdict="borderline">En duda</button>
           <button class="filter-tab" data-verdict="fail">No pasa</button>
         </div>
       </div>
@@ -410,8 +436,8 @@
       <!-- Distribution + top -->
       <div style="display:grid; grid-template-columns: 1fr; gap:16px;">
         <div class="section-card">
-          <h3>Distribución por verdict</h3>
-          <div class="section-sub">Aprobados (≥35) · Borderline (28-34) · No pasa (&lt;28)</div>
+          <h3>Cómo salieron</h3>
+          <div class="section-sub">Aprobados (≥35) · En duda (28-34) · No pasa (&lt;28)</div>
           <div id="verdict-bars"></div>
         </div>
 
@@ -425,14 +451,14 @@
       <!-- TREND mes a mes -->
       <div class="section-card" style="margin-top:16px;">
         <h3>Tendencia mes a mes</h3>
-        <div class="section-sub">Volumen de entrevistas (barras) y % aprobados (línea). ¿La calidad del pipeline sube o baja?</div>
+        <div class="section-sub">Volumen de entrevistas (barras) y % aprobados (línea). ¿La calidad de los candidatos sube o baja? Muestra todos los meses.</div>
         <div id="chart-trend" style="min-height:280px;"></div>
       </div>
 
       <!-- Pregunta por pregunta -->
       <div class="section-card" style="margin-top:16px;">
         <h3>Análisis pregunta-por-pregunta</h3>
-        <div class="section-sub">Score promedio de cada pregunta (1-5) · rojo &lt;3 · ámbar 3-3.5 · verde ≥3.5. La más baja es la debilidad del pipeline.</div>
+        <div class="section-sub">Puntaje promedio de cada pregunta (1 a 5) · rojo &lt;3 · ámbar 3-3.5 · verde ≥3.5. La más baja es lo que más falla en los candidatos.</div>
         <div id="chart-questions" style="min-height:340px;"></div>
       </div>
 
@@ -446,10 +472,10 @@
               <tr>
                 <th>Entrevistador</th>
                 <th>Entrevistas</th>
-                <th>Score avg</th>
+                <th>Puntaje promedio</th>
                 <th>vs equipo</th>
                 <th>% Aprobados</th>
-                <th>% Borderline</th>
+                <th>% En duda</th>
                 <th>% No pasa</th>
               </tr>
             </thead>
@@ -464,12 +490,12 @@
       <div style="display:grid; grid-template-columns: 1fr; gap:16px; margin-top:16px;" id="demo-quality-grid">
         <div class="section-card">
           <h3>Distribución por edad</h3>
-          <div class="section-sub">Pass rate por rango etario · ¿qué edades aprueban más?</div>
+          <div class="section-sub">¿Qué edades aprueban más?</div>
           <div id="chart-age" style="min-height:260px;"></div>
         </div>
         <div class="section-card">
-          <h3>Δ Calidad vs periodo anterior</h3>
-          <div class="section-sub">Score promedio actual vs un período idéntico antes</div>
+          <h3>Calidad contra el periodo anterior</h3>
+          <div class="section-sub">Puntaje promedio de ahora contra el mismo tiempo antes</div>
           <div id="quality-delta-card" style="padding:20px 0;"></div>
         </div>
       </div>
@@ -477,7 +503,7 @@
       <!-- Candidates table -->
       <div class="section-card" style="margin-top:16px;">
         <h3>Candidatos entrevistados</h3>
-        <div class="section-sub">Click cualquier fila para ver el desglose completo</div>
+        <div class="section-sub">Toca una persona para ver sus respuestas</div>
         <div class="table-wrap">
           <table class="card-table cols-3">
             <thead>
@@ -485,11 +511,11 @@
                 <th>Fecha</th>
                 <th>Candidato</th>
                 <th>Edad</th>
-                <th>Locación</th>
+                <th>Tienda</th>
                 <th>Entrevistador</th>
-                <th>Score</th>
-                <th>Verdict</th>
-                <th>Dur.</th>
+                <th>Puntaje</th>
+                <th>Resultado</th>
+                <th>Duración</th>
               </tr>
             </thead>
             <tbody id="candidates-tbody">
@@ -517,7 +543,7 @@
     <!-- ========== LIFECYCLE VIEW ========== -->
     <div class="container" id="view-lifecycle" style="display:none;">
       <div class="filters">
-        <span class="filter-label">Locación</span>
+        <span class="filter-label">Tienda</span>
         <div class="filter-group" id="lc-loc-filter">
           <button class="filter-tab active" data-loc="all">Ambas</button>
           <button class="filter-tab" data-loc="Orlando">Orlando</button>
@@ -537,7 +563,7 @@
 
       <div class="section-card">
         <h3>Hires activos &amp; histórico</h3>
-        <div class="section-sub">Click cualquier hire para abrir su seguimiento detallado · marca milestones, abandono, primera venta</div>
+        <div class="section-sub">Toca una persona para ver su seguimiento, marcar su primera venta o si se fue</div>
         <div id="hire-list"><div class="empty">Cargando…</div></div>
       </div>
     </div>
@@ -669,12 +695,14 @@
     let allHires = [];
     let allPend = [];
     let peFilterLoc = 'all';
-    let filterPeriod = 'all';
+    let allCitas = [];
+    let ciLoc = 'all', ciVer = 'todas';
+    let periodo = { modo: 'mes', desde: '', hasta: '' };
     let filterLoc = 'all';
     let filterVerdict = 'all';
     let lcFilterLoc = 'all';
     let lcFilterStatus = 'active';
-    let currentView = 'interviews';
+    let currentView = 'citas';
 
     const MILESTONES = [
       { key: 'day_1',  label: 'Día 1',  dayOffset: 1 },
@@ -910,20 +938,27 @@
 
     async function refresh() {
       try {
-        const [scRes, hRes] = await Promise.all([
+        const [scRes, hRes, cRes] = await Promise.all([
           fetch(`${SUPA_URL}/rest/v1/ar_interview_scorecards?select=*&order=submitted_at.desc`, { headers: SUPA_HEADERS }),
-          fetch(`${SUPA_URL}/rest/v1/ar_new_hire_lifecycle?select=*&order=hire_date.desc`, { headers: SUPA_HEADERS })
+          fetch(`${SUPA_URL}/rest/v1/ar_new_hire_lifecycle?select=*&order=hire_date.desc`, { headers: SUPA_HEADERS }),
+          fetch(`${SUPA_URL}/rest/v1/ar_recruit_citas?select=*&order=inicio.desc`, { headers: SUPA_HEADERS })
         ]);
         allScorecards = await scRes.json();
         const hires = await hRes.json();
+        const citas = await cRes.json();
+        if (![allScorecards, hires, citas].every(Array.isArray)) throw new Error('vuelve a entrar');
+        allCitas = citas;
         const esPend = h => h.status === 'por_empezar' || h.status === 'no_empezo';
         allHires = hires.filter(h => !esPend(h));
         allPend = hires.filter(esPend);
+        cruzarCitas();
         document.getElementById('last-refresh').textContent = 'Actualizado ' + new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
         renderAll();
         renderLifecycle();
         renderPend();
+        renderCitas();
       } catch (e) {
+        document.getElementById('ci-dias').innerHTML = `<div class="empty">No se pudo cargar: ${escapeHtml(e.message)}</div>`;
         document.getElementById('candidates-tbody').innerHTML = `<tr><td colspan="8" class="empty">Error cargando: ${e.message}</td></tr>`;
       }
     }
@@ -931,17 +966,19 @@
     function switchView(view) {
       currentView = view;
       document.querySelectorAll('.view-tab').forEach(b => b.classList.toggle('active', b.dataset.view === view));
+      document.getElementById('view-citas').style.display = view === 'citas' ? '' : 'none';
       document.getElementById('view-interviews').style.display = view === 'interviews' ? '' : 'none';
       document.getElementById('view-pend').style.display = view === 'pend' ? '' : 'none';
       document.getElementById('view-lifecycle').style.display = view === 'lifecycle' ? '' : 'none';
     }
 
     function bindFilters() {
-      document.querySelectorAll('#period-filter .filter-tab').forEach(b => b.addEventListener('click', () => {
-        document.querySelectorAll('#period-filter .filter-tab').forEach(x => x.classList.remove('active'));
+      pintarPeriodo();
+      document.querySelectorAll('#ci-loc-filter .filter-tab').forEach(b => b.addEventListener('click', () => {
+        document.querySelectorAll('#ci-loc-filter .filter-tab').forEach(x => x.classList.remove('active'));
         b.classList.add('active');
-        filterPeriod = b.dataset.period;
-        renderAll();
+        ciLoc = b.dataset.loc;
+        renderCitas();
       }));
       document.querySelectorAll('#loc-filter .filter-tab').forEach(b => b.addEventListener('click', () => {
         document.querySelectorAll('#loc-filter .filter-tab').forEach(x => x.classList.remove('active'));
@@ -984,18 +1021,13 @@
 
     function getVerdictLabel(score) {
       const c = getVerdictClass(score);
-      return { pass: 'Aprobado', borderline: 'Borderline', fail: 'No pasa' }[c];
+      return { pass: 'Aprobado', borderline: 'En duda', fail: 'No pasa' }[c];
     }
 
     function getFiltered() {
       let rows = [...allScorecards];
       // Period
-      if (filterPeriod !== 'all') {
-        const days = parseInt(filterPeriod);
-        const cutoff = new Date();
-        cutoff.setDate(cutoff.getDate() - days);
-        rows = rows.filter(r => new Date(r.submitted_at) >= cutoff);
-      }
+      rows = rows.filter(r => enPeriodo(isoLocal(r.submitted_at)));
       // Location
       if (filterLoc !== 'all') rows = rows.filter(r => r.location === filterLoc);
       // Verdict
@@ -1029,7 +1061,7 @@
       renderKPIs(rows);
       renderVerdictBars(rows);
       renderInterviewers(rows);
-      renderTrend(rows);
+      renderTrend(allScorecards.filter(r => filterLoc === 'all' || r.location === filterLoc));
       renderQuestionAnalysis(rows);
       renderInterviewerCompare(rows);
       renderAgeDistribution(rows);
@@ -1059,10 +1091,10 @@
         <div class="kpi-card green">
           <div class="kpi-label">Aprobados</div>
           <div class="kpi-value" style="color:var(--green);">${passed}</div>
-          <div class="kpi-detail">${total > 0 ? passRate.toFixed(0) + '% pass rate' : '—'}</div>
+          <div class="kpi-detail">${total > 0 ? passRate.toFixed(0) + '% de las entrevistas' : '—'}</div>
         </div>
         <div class="kpi-card amber">
-          <div class="kpi-label">Borderline</div>
+          <div class="kpi-label">En duda</div>
           <div class="kpi-value" style="color:var(--yellow);">${borderline}</div>
           <div class="kpi-detail">requieren revisión</div>
         </div>
@@ -1072,12 +1104,12 @@
           <div class="kpi-detail">descartados</div>
         </div>
         <div class="kpi-card purple">
-          <div class="kpi-label">Score promedio</div>
+          <div class="kpi-label">Puntaje promedio</div>
           <div class="kpi-value" style="color:var(--purple);">${avgScore.toFixed(1)}</div>
           <div class="kpi-detail">de 50 posibles</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-label">Duración avg</div>
+          <div class="kpi-label">Duración promedio</div>
           <div class="kpi-value">${avgDuration ? Math.round(avgDuration) + ' min' : '—'}</div>
           <div class="kpi-detail">por entrevista</div>
         </div>
@@ -1089,7 +1121,7 @@
       if (!total) { document.getElementById('verdict-bars').innerHTML = '<div class="empty">Sin entrevistas en el periodo</div>'; return; }
       const counts = { pass: 0, borderline: 0, fail: 0 };
       rows.forEach(r => counts[getVerdictClass(r.total_score)]++);
-      const labels = { pass: 'Aprobados', borderline: 'Borderline', fail: 'No pasa' };
+      const labels = { pass: 'Aprobados', borderline: 'En duda', fail: 'No pasa' };
       document.getElementById('verdict-bars').innerHTML = ['pass','borderline','fail'].map(k => {
         const v = counts[k];
         const pct = v / total * 100;
@@ -1121,7 +1153,7 @@
           <div class="bar-row">
             <span class="lbl">${escapeHtml(name)}</span>
             <div class="bar-track"><div class="bar-fill" style="width:${barPct}%; background:var(--primary);"></div></div>
-            <span class="val">${d.total} (${passPct.toFixed(0)}% ✓)</span>
+            <span class="val">${d.total} · ${passPct.toFixed(0)}% aprobados</span>
           </div>
         `;
       }).join('');
@@ -1138,10 +1170,10 @@
             <td data-label="Fecha">${dateNice}</td>
             <td class="cell-title" data-label="Candidato" style="font-weight:600;">${escapeHtml(r.candidate_name)}</td>
             <td data-label="Edad">${r.age || '—'}</td>
-            <td data-label="Locación"><span class="pill ${r.location === 'Orlando' ? 'loc-orl' : 'loc-kis'}">${escapeHtml(r.location)}</span></td>
+            <td data-label="Tienda"><span class="pill ${r.location === 'Orlando' ? 'loc-orl' : 'loc-kis'}">${escapeHtml(r.location)}</span></td>
             <td data-label="Entrevistó">${escapeHtml(r.interviewer || '—')}</td>
-            <td data-label="Score" class="score-cell ${v}">${r.total_score}/50</td>
-            <td data-label="Verdict"><span class="pill ${v}">${getVerdictLabel(r.total_score)}</span></td>
+            <td data-label="Puntaje" class="score-cell ${v}">${r.total_score}/50</td>
+            <td data-label="Resultado"><span class="pill ${v}">${getVerdictLabel(r.total_score)}</span></td>
             <td data-label="Duración">${r.duration_minutes ? r.duration_minutes + 'm' : '—'}</td>
           </tr>
         `;
@@ -1232,7 +1264,7 @@
       const colors = data.map(v => v < 3 ? '#ef4444' : v < 3.5 ? '#f59e0b' : '#10b981');
       mountChart('chart-questions', {
         chart: { type: 'bar', height: isPhone() ? 560 : 380, toolbar: { show: false }, fontFamily: 'inherit' },
-        series: [{ name: 'Score promedio', data }],
+        series: [{ name: 'Puntaje promedio', data }],
         ...(isPhone() ? { yaxis: { labels: { maxWidth: 170, style: { fontSize: '12px' } } } } : {}),
         xaxis: { categories: cats, max: 5, min: 0, labels: { formatter: v => Number(v).toFixed(1) } },
         plotOptions: { bar: { horizontal: true, borderRadius: 4, distributed: true, barHeight: '70%' } },
@@ -1269,10 +1301,10 @@
           <tr>
             <td class="cell-title" style="font-weight:700;">${escapeHtml(name)}</td>
             <td data-label="Entrevistas">${d.total}</td>
-            <td data-label="Score avg" style="font-weight:700;">${avg.toFixed(1)}</td>
+            <td data-label="Puntaje promedio" style="font-weight:700;">${avg.toFixed(1)}</td>
             <td data-label="vs equipo" class="cell-wide" style="color:${deltaColor}; font-weight:600;">${deltaStr} <span style="color:var(--gray-500); font-weight:400;">${label}</span></td>
             <td data-label="% Aprobados"><span class="pill pass">${(d.pass / d.total * 100).toFixed(0)}%</span> <span style="color:var(--gray-400); font-size:11px;">(${d.pass})</span></td>
-            <td data-label="% Borderline"><span class="pill borderline">${(d.borderline / d.total * 100).toFixed(0)}%</span> <span style="color:var(--gray-400); font-size:11px;">(${d.borderline})</span></td>
+            <td data-label="% En duda"><span class="pill borderline">${(d.borderline / d.total * 100).toFixed(0)}%</span> <span style="color:var(--gray-400); font-size:11px;">(${d.borderline})</span></td>
             <td data-label="% No pasa"><span class="pill fail">${(d.fail / d.total * 100).toFixed(0)}%</span> <span style="color:var(--gray-400); font-size:11px;">(${d.fail})</span></td>
           </tr>
         `;
@@ -1341,7 +1373,7 @@
       let html = `
         <div style="text-align:center;">
           <div class="quality-big" style="color:var(--primary);">${avgNow.toFixed(1)} <span style="font-size:18px; color:var(--gray-400); font-weight:600;">/ 50</span></div>
-          <div style="font-size:12px; color:var(--gray-500); margin-top:4px;">Score promedio actual · ${rows.length} entrevistas · ${passRateNow.toFixed(0)}% pass rate</div>
+          <div style="font-size:12px; color:var(--gray-500); margin-top:4px;">Puntaje promedio de ahora · ${rows.length} entrevistas · ${passRateNow.toFixed(0)}% aprobados</div>
       `;
       if (priorRows.length >= 2) {
         const avgPrior = priorRows.reduce((s, r) => s + (r.total_score || 0), 0) / priorRows.length;
@@ -1351,8 +1383,8 @@
         const cls = Math.abs(deltaScore) < 1 ? 'flat' : (deltaScore > 0 ? 'up' : 'down');
         const arrow = cls === 'up' ? '▲' : cls === 'down' ? '▼' : '●';
         html += `
-          <div class="quality-delta ${cls}">${arrow} ${deltaScore >= 0 ? '+' : ''}${deltaScore.toFixed(1)} pts vs anterior</div>
-          <div class="quality-vs">Periodo anterior (${priorRows.length} entrevistas): <b>${avgPrior.toFixed(1)}</b> · ${passRatePrior.toFixed(0)}% pass rate (${deltaPass >= 0 ? '+' : ''}${deltaPass.toFixed(0)}pts)</div>
+          <div class="quality-delta ${cls}">${arrow} ${deltaScore >= 0 ? '+' : ''}${deltaScore.toFixed(1)} puntos contra el anterior</div>
+          <div class="quality-vs">Periodo anterior (${priorRows.length} entrevistas): <b>${avgPrior.toFixed(1)}</b> · ${passRatePrior.toFixed(0)}% aprobados (${deltaPass >= 0 ? '+' : ''}${deltaPass.toFixed(0)}pts)</div>
         `;
       } else {
         html += `<div class="quality-vs" style="margin-top:10px;">No hay periodo anterior comparable todavía (necesitamos 2+ entrevistas previas)</div>`;
@@ -1411,7 +1443,7 @@
             return `
               <div style="margin-top:18px; padding:12px 16px; background:#ecfdf5; border-radius:10px;">
                 <div style="font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:0.5px; color:var(--green); margin-bottom:4px;">✓ Contratado</div>
-                <div style="font-size:13px;">Hire date ${linkedHire.hire_date} · <a href="#" onclick="closeDrawer(); openHireDrawer('${linkedHire.id}'); return false;" style="color:var(--primary); font-weight:700;">Ver seguimiento 45d →</a></div>
+                <div style="font-size:13px;">Empezó el ${fechaCorta(linkedHire.hire_date)} · <a href="#" onclick="closeDrawer(); openHireDrawer('${linkedHire.id}'); return false;" style="color:var(--primary); font-weight:700;">Ver sus primeros 45 días →</a></div>
               </div>
             `;
           }
@@ -1475,6 +1507,147 @@
     }
 
     // ============== LIFECYCLE ==============
+    // ============== PERIODO (lo comparten Citas y Entrevistas) ==============
+    const isoLocal = t => { const d = new Date(t); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
+    const PERIODOS = [['mes', 'Este mes'], ['anterior', 'Mes pasado'], ['semana', 'Últimos 7 días'], ['todo', 'Todo'], ['fechas', 'Elegir fechas']];
+    function rango() {
+      const h = new Date(), dia = (y, m, d) => isoLocal(new Date(y, m, d, 12));
+      if (periodo.modo === 'mes') return [dia(h.getFullYear(), h.getMonth(), 1), dia(h.getFullYear(), h.getMonth() + 1, 0)];
+      if (periodo.modo === 'anterior') return [dia(h.getFullYear(), h.getMonth() - 1, 1), dia(h.getFullYear(), h.getMonth(), 0)];
+      if (periodo.modo === 'semana') return [enDias(-6), enDias(0)];
+      if (periodo.modo === 'fechas') return [periodo.desde || '0', periodo.hasta || '9'];
+      return ['0', '9'];
+    }
+    function enPeriodo(iso) { const [a, b] = rango(); return iso >= a && iso <= b; }
+    function pintarPeriodo() {
+      document.querySelectorAll('.periodo').forEach(el => {
+        el.innerHTML = `<div class="filter-group">${PERIODOS.map(([k, t]) => `<button class="filter-tab ${periodo.modo === k ? 'active' : ''}" onclick="ponerPeriodo('${k}')">${t}</button>`).join('')}</div>
+          ${periodo.modo === 'fechas' ? `<div class="pe-fechas"><label>Desde <input type="date" class="field-input" value="${periodo.desde}" onchange="ponerFecha('desde', this.value)"></label><label>Hasta <input type="date" class="field-input" value="${periodo.hasta}" onchange="ponerFecha('hasta', this.value)"></label></div>` : ''}`;
+      });
+    }
+    function ponerPeriodo(m) {
+      if (m === 'fechas' && periodo.modo !== 'fechas') { const [a, b] = rango(); periodo.desde = a === '0' ? enDias(-30) : a; periodo.hasta = b === '9' ? enDias(0) : b; }
+      periodo.modo = m; pintarPeriodo(); renderAll(); renderCitas();
+    }
+    function ponerFecha(cual, v) {
+      periodo[cual] = v;
+      if (periodo.desde && periodo.hasta && periodo.desde > periodo.hasta) { if (cual === 'desde') periodo.hasta = v; else periodo.desde = v; pintarPeriodo(); }
+      renderAll(); renderCitas();
+    }
+
+    // ============== CITAS: el calendario del CRM, cruzado con las evaluaciones y con «Por empezar» ==============
+    const telDe = t => { const d = String(t || '').replace(/\D/g, '').slice(-10); return d.length === 10 ? d : ''; };
+    const palabras = n => String(n || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z ]/g, ' ').split(/\s+/).filter(w => w.length > 1);
+    const mismoNombre = (a, b) => { const x = palabras(a), y = palabras(b); if (x.length < 2 || y.length < 2) return false; const [c, l] = x.length <= y.length ? [x, y] : [y, x]; return c.every(w => l.includes(w)); };
+    const telEval = r => telDe((String(r.notes || '').match(/^☎([^\n]*)/) || [])[1]);
+    function cruzarCitas() {
+      const gente = [...allPend, ...allHires];
+      allCitas.forEach(c => {
+        c.dia = isoLocal(c.inicio); c.ev = null;
+        c.ing = gente.find(h => (c.phone && h.phone === c.phone) || (c.contact_id && h.contact_id === c.contact_id)) || null;
+      });
+      // Cada evaluación se une a la cita más cercana de esa misma persona (un día antes a cuatro después).
+      allScorecards.forEach(r => {
+        const h = gente.find(x => x.scorecard_id === r.id), tels = [telEval(r), h && h.phone].filter(Boolean), d = r.interview_date || isoLocal(r.submitted_at);
+        let mejor = null, dist = 99;
+        allCitas.forEach(c => {
+          if (!(tels.includes(c.phone) || mismoNombre(c.nombre, r.candidate_name) || (h && mismoNombre(c.nombre, h.candidate_name)))) return;
+          const n = Math.round((new Date(d + 'T12:00') - new Date(c.dia + 'T12:00')) / 86400000);
+          if (n < -1 || n > 4) return;
+          const v = Math.abs(n) + (c.estado === 'cancelled' ? 0.5 : 0);
+          if (v < dist) { dist = v; mejor = c; }
+        });
+        if (mejor && (!mejor.ev || r.submitted_at > mejor.ev.submitted_at)) mejor.ev = r;
+      });
+      const ahora = Date.now();
+      allCitas.forEach(c => {
+        const pasada = new Date(c.inicio).getTime() < ahora, st = c.estado || '';
+        c.res = c.marcado === 'vino' || (!c.marcado && c.ev) ? 'vino' : c.marcado === 'no_vino' ? 'novino' : /cancel|invalid/.test(st) ? 'cancelo' : st === 'showed' ? 'vino' : /no_?show/.test(st) ? 'novino' : pasada ? 'falta' : 'viene';
+      });
+      // Cambió de hora: la cita cancelada se esconde si la misma persona tiene otra viva, y dos del mismo día cuentan una vez.
+      const quien = c => c.contact_id || c.phone || c.id, orden = ['vino', 'novino', 'falta', 'viene', 'cancelo'], por = {};
+      allCitas.forEach(c => (por[quien(c)] = por[quien(c)] || []).push(c));
+      allCitas.forEach(c => {
+        const otras = por[quien(c)].filter(x => x !== c);
+        c.oculta = (c.res === 'cancelo' && otras.some(x => (x.res !== 'cancelo' && x.dia >= c.dia) || (x.res === 'cancelo' && x.inicio > c.inicio)))
+          || otras.some(x => x.dia === c.dia && (orden.indexOf(x.res) < orden.indexOf(c.res) || (x.res === c.res && x.inicio > c.inicio)));
+      });
+    }
+    const RES = { vino: ['Vino', 'pass'], novino: ['No vino', 'fail'], falta: ['Falta marcar', 'borderline'], viene: ['Por venir', 'loc-orl'], cancelo: ['Canceló', 'ci-gris'], empieza: ['Empieza a trabajar', 'ci-emp'] };
+    function citaTexto(c) {
+      const p = [];
+      if (c.ev) p.push(`${c.ev.total_score} de 50`);
+      else if (c.res === 'vino') p.push('Falta la evaluación del manager');
+      if (c.ing) p.push(c.ing.status === 'no_empezo' ? 'no va a empezar' : c.ing.status !== 'por_empezar' ? 'ya empezó' : c.ing.hire_date ? 'empieza el ' + fechaCorta(c.ing.hire_date) : c.ing.por_decidir ? 'falta decidir' : 'aprobado sin fecha');
+      const t = p.join(' · '); return t ? t[0].toUpperCase() + t.slice(1) : '';
+    }
+    function renderCitas() {
+      const b = document.getElementById('ci-busca').value.trim(), bt = b.replace(/\D/g, ''), bn = palabras(b);
+      const pasa = (n, t) => !b || (bt.length > 2 && String(t || '').includes(bt)) || (bn.length > 0 && bn.every(w => palabras(n).some(x => x.startsWith(w))));
+      const rows = allCitas.filter(c => !c.oculta && enPeriodo(c.dia) && (ciLoc === 'all' || c.location === ciLoc) && pasa(c.nombre, c.phone));
+      const emp = allPend.filter(h => h.status === 'por_empezar' && h.hire_date && h.hire_date >= todayISO() && enPeriodo(h.hire_date) && (ciLoc === 'all' || h.location === ciLoc) && pasa(h.candidate_name, h.phone))
+        .map(h => ({ res: 'empieza', dia: h.hire_date, nombre: h.candidate_name, location: h.location, phone: h.phone, manager: h.hiring_manager, ing: h, id: h.id }));
+      const n = k => rows.filter(c => c.res === k).length;
+      const tiles = [['todas', 'Citas en total', rows.length - n('cancelo'), 'var(--primary)'], ['vino', 'Vinieron', n('vino'), 'var(--green)'], ['novino', 'No vinieron', n('novino'), 'var(--red)'],
+        ['falta', 'Falta marcar', n('falta'), 'var(--yellow)'], ['viene', 'Por venir', n('viene'), 'var(--blue)'], ['cancelo', 'Cancelaron', n('cancelo'), 'var(--gray-500)'], ['empieza', 'Empiezan', emp.length, 'var(--purple)']];
+      document.getElementById('ci-tiles').innerHTML = tiles.map(([k, t, v, col]) => `<button class="pe-tile ${ciVer === k ? 'sel' : ''}" onclick="ciVer='${k}'; renderCitas()"><b style="color:${col}">${v}</b><span>${t}</span></button>`).join('');
+      const ver = [...rows, ...emp].filter(c => ciVer === 'todas' ? c.res !== 'cancelo' : c.res === ciVer);
+      const por = {}; ver.forEach(c => (por[c.dia] = por[c.dia] || []).push(c));
+      const hoy = todayISO(), dias = Object.keys(por).sort(), futuros = dias.filter(d => d >= hoy), pasados = dias.filter(d => d < hoy).reverse();
+      const abiertos = ciVer !== 'todas' || b ? dias : [...futuros.slice(0, 2), ...pasados.slice(0, 1)];
+      const bloque = d => {
+        const l = por[d].sort((x, y) => (x.res === 'empieza' ? 1 : 0) - (y.res === 'empieza' ? 1 : 0) || String(x.inicio || '').localeCompare(String(y.inicio || '')) || x.nombre.localeCompare(y.nombre));
+        const k = x => l.filter(c => c.res === x).length, nc = l.length - k('empieza'), f = fechaCorta(d);
+        const cuenta = [nc && `${nc} ${nc === 1 ? 'cita' : 'citas'}`, k('vino') && `${k('vino')} ${k('vino') === 1 ? 'vino' : 'vinieron'}`, k('novino') && `${k('novino')} no ${k('novino') === 1 ? 'vino' : 'vinieron'}`, k('falta') && `${k('falta')} sin marcar`, k('empieza') && `${k('empieza')} ${k('empieza') === 1 ? 'empieza' : 'empiezan'} a trabajar`].filter(Boolean).join(' · ');
+        return `<details class="pe-group" ${abiertos.includes(d) ? 'open' : ''}><summary class="pe-head" style="border-left-color:${d === hoy ? 'var(--primary)' : d > hoy ? 'var(--blue)' : 'var(--gray-300)'}">${d === hoy ? 'Hoy, ' + f : f[0].toUpperCase() + f.slice(1)} <small>${cuenta}</small></summary>
+          ${l.map(filaCita).join('')}</details>`;
+      };
+      document.getElementById('ci-dias').innerHTML = (futuros.length ? `<div class="ci-tit">Hoy y lo que viene</div>${futuros.map(bloque).join('')}` : '') + (pasados.length ? `<div class="ci-tit">Días anteriores</div>${pasados.map(bloque).join('')}` : '') || '<div class="empty">No hay citas con esos filtros</div>';
+    }
+    function filaCita(c) {
+      const [t, cl] = RES[c.res], abre = c.res === 'empieza' ? `openPend('${c.id}')` : `openCita('${escapeAttr(c.id)}')`;
+      return `<div class="pe-row ci-row" onclick="${abre}">
+        <div class="ci-hora">${c.inicio ? new Date(c.inicio).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) : ''}</div>
+        <div class="pe-name">${escapeHtml(c.nombre)}</div>
+        <div class="pe-loc">${c.location ? `<span class="pill ${c.location === 'Orlando' ? 'loc-orl' : 'loc-kis'}">${escapeHtml(c.location)}</span>` : ''}</div>
+        <div class="ci-con">${c.manager ? 'con ' + escapeHtml(c.manager.split(' ')[0]) : ''}</div>
+        <div class="ci-res">${c.res === 'falta' ? `<button class="ci-si" onclick="event.stopPropagation(); marcarCita(this,'${escapeAttr(c.id)}','vino')">Vino</button><button class="ci-no" onclick="event.stopPropagation(); marcarCita(this,'${escapeAttr(c.id)}','no_vino')">No vino</button>` : `<span class="pill ${cl}">${t}</span>`}</div>
+        <div class="pe-last" ${c.res === 'vino' && !c.ev ? 'style="color:#b45309"' : ''}>${c.res === 'empieza' ? '' : escapeHtml(citaTexto(c))}</div>
+        ${c.phone ? `<a class="pe-tel" href="tel:+1${escapeAttr(c.phone)}" onclick="event.stopPropagation()">${telLindo(escapeHtml(c.phone))}</a>` : '<span></span>'}
+        <span class="pe-go">›</span>
+      </div>`;
+    }
+    async function marcarCita(btn, id, marca) {
+      const c = allCitas.find(x => x.id === id); btn.disabled = true;
+      try {
+        const r = await fetch(`${SUPA_URL}/rest/v1/rpc/ar_cita_marcar`, { method: 'POST', headers: SUPA_HEADERS, body: JSON.stringify({ p_id: id, p_marca: marca }) });
+        if (!r.ok) throw new Error(((await r.json().catch(() => ({}))).message) || r.status);
+        c.marcado = marca; cruzarCitas(); renderCitas();
+        if (document.getElementById('pe-drawer').classList.contains('show')) openCita(id);
+      } catch (e) { btn.disabled = false; alert('No se guardó: ' + e.message); }
+    }
+    function openCita(id) {
+      const c = allCitas.find(x => x.id === id); if (!c) return;
+      currentPendId = null;
+      const pasada = new Date(c.inicio).getTime() < Date.now(), notas = c.ev ? String(c.ev.notes || '').replace(/^☎[^\n]*\n(———\n)?/, '').trim() : '';
+      document.getElementById('pe-d-name').textContent = c.nombre;
+      document.getElementById('pe-d-meta').textContent = [c.location, fechaCorta(c.dia) + ', ' + new Date(c.inicio).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }), c.manager && 'con ' + c.manager, c.modalidad, RES[c.res][0]].filter(Boolean).join(' · ');
+      document.getElementById('pe-d-body').innerHTML = `
+        <div class="pe-acts">
+          ${c.phone ? `<a class="btn" style="background:#eff6ff; color:#1d4ed8;" href="tel:+1${escapeAttr(c.phone)}">Llamar ${telLindo(escapeHtml(c.phone))}</a>` : ''}
+          ${c.contact_id ? `<a class="btn btn-ghost" target="_blank" rel="noopener" href="https://app.gohighlevel.com/v2/location/ez4QcQYqIRKvgT8fIQ22/contacts/detail/${escapeAttr(c.contact_id)}">Abrir en el CRM</a>` : ''}
+        </div>
+        ${pasada ? `<div class="field-label">¿Vino a la entrevista?</div><div class="pe-acts">
+          <button class="btn" style="${c.res === 'vino' ? 'background:var(--green); color:white;' : 'background:#ecfdf5; color:#065f46;'}" onclick="marcarCita(this,'${escapeAttr(c.id)}','vino')">Sí, vino</button>
+          <button class="btn" style="${c.res === 'novino' ? 'background:var(--red); color:white;' : 'background:#fef2f2; color:var(--red);'}" onclick="marcarCita(this,'${escapeAttr(c.id)}','no_vino')">No vino</button></div>${c.marcado_por ? `<div style="font-size:13px; color:var(--gray-500); margin:-6px 0 16px;">Lo marcó ${escapeHtml(c.marcado_por)}</div>` : ''}` : ''}
+        ${c.ing ? `<button class="btn btn-primary btn-full" style="margin-bottom:16px;" onclick="closePend(); ${c.ing.status === 'por_empezar' || c.ing.status === 'no_empezo' ? `openPend('${c.ing.id}')` : `openHireDrawer('${c.ing.id}')`}">${escapeHtml(citaTexto({ ing: c.ing }))} · ver seguimiento</button>` : ''}
+        ${c.ev ? `<div class="field-label">Evaluación de la entrevista · ${c.ev.total_score} de 50 · ${escapeHtml(c.ev.interviewer || '')}</div>
+          <div style="font-size:14px; line-height:1.5; white-space:pre-wrap; color:var(--gray-700);">${escapeHtml(notas)}</div>
+          <button class="btn btn-ghost btn-full" style="margin-top:12px;" onclick="closePend(); openDrawer('${c.ev.id}')">Ver las respuestas</button>`
+        : c.res === 'vino' ? '<div style="font-size:14px; color:var(--gray-600);">El manager no ha llenado la evaluación. Se llena en <a href="https://scorecard.auto-republic.com" target="_blank" rel="noopener">scorecard.auto-republic.com</a>.</div>' : ''}`;
+      document.getElementById('pe-drawer').classList.add('show');
+    }
+
     // ============== POR EMPEZAR ==============
     const fechaCorta = iso => iso ? new Date(iso + 'T12:00:00').toLocaleDateString('es-US', { weekday: 'long', day: 'numeric', month: 'long' }) : '';
     const telLindo = t => t && t.length === 10 ? `${t.slice(0,3)}-${t.slice(3,6)}-${t.slice(6)}` : (t || '');
@@ -1484,10 +1657,12 @@
       { key: 'semana',  tile: 'Empiezan en 7 días',      head: 'Empiezan en los próximos 7 días', sub: 'Confirmar un día antes', color: 'var(--green)' },
       { key: 'luego',   tile: 'Empiezan más adelante',   head: 'Empiezan más adelante', sub: '', color: 'var(--blue)' },
       { key: 'sin',     tile: 'Aprobados sin fecha',     head: 'Aprobados sin fecha', sub: 'Llamar para fijar el día', color: 'var(--yellow)' },
+      { key: 'duda',    tile: 'Falta decidir',           head: 'Falta decidir si se aprueban', sub: 'El manager tiene que decir sí o no', color: 'var(--purple)' },
       { key: 'no',      tile: '',                        head: 'No van a empezar', sub: '', color: 'var(--gray-300)' }
     ];
     function peGrupo(h) {
       if (h.status === 'no_empezo') return 'no';
+      if (h.por_decidir) return 'duda';
       if (!h.hire_date) return 'sin';
       if (h.hire_date < todayISO()) return 'pasada';
       return h.hire_date <= enDias(7) ? 'semana' : 'luego';
@@ -1547,8 +1722,8 @@
           </div>
         </div>
         <div class="pe-acts">
-          <button class="btn" style="background:var(--green); color:white;" onclick="empezoPend(this)">Ya empezó</button>
-          ${h.status === 'no_empezo' ? '' : `<button class="btn" style="background:#fef2f2; color:var(--red);" onclick="noEmpiezaPend(this)">No va a empezar</button>`}
+          ${h.por_decidir ? `<button class="btn" style="background:var(--green); color:white;" onclick="patchPend(this, { por_decidir: false }, ['Aprobado', notaPend()].filter(Boolean).join('. '))">Aprobar</button>` : '<button class="btn" style="background:var(--green); color:white;" onclick="empezoPend(this)">Ya empezó</button>'}
+          ${h.status === 'no_empezo' ? '' : `<button class="btn" style="background:#fef2f2; color:var(--red);" onclick="noEmpiezaPend(this)">${h.por_decidir ? 'No se contrata' : 'No va a empezar'}</button>`}
         </div>
         <div class="field-label">Seguimiento</div>
         <div class="pe-log">${(h.seguimiento || []).slice().reverse().map(x => `<div><small>${new Date(x.at).toLocaleDateString('es-US', { day: 'numeric', month: 'long' })} · ${escapeHtml(x.by || '')}</small>${escapeHtml(x.txt)}</div>`).join('') || '<div>Sin notas todavía</div>'}</div>

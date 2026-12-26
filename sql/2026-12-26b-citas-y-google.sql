@@ -110,3 +110,5 @@ end $f$;
 revoke all on function public.ar_scorecard_a_ingreso() from public, anon, authenticated;
 notify pgrst, 'reload schema';
 commit;
+
+alter table public.ar_new_hire_lifecycle alter column hire_date drop default; -- it silently put "today" on people without a date
