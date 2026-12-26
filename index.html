@@ -653,12 +653,12 @@
     function arPonerSesion(t){ if (!t) return false; SUPA_HEADERS['x-ar-ses'] = t; try{ localStorage.setItem(AR_SES_KEY, t); }catch(e){} return true; }
     function arQuitarSesion(){ delete SUPA_HEADERS['x-ar-ses']; try{ localStorage.removeItem(AR_SES_KEY); }catch(e){} }
     try{ const t = localStorage.getItem(AR_SES_KEY); if (t) SUPA_HEADERS['x-ar-ses'] = t; }catch(e){}
+    // La base de datos decide qué correos entran (tabla ar_reclut_google) y devuelve el nombre de la persona.
     async function arSesionGoogle(jwt){
-      try{
-        const r = await fetch(`${SUPA_URL}/rest/v1/rpc/ar_sesion_google`, { method:'POST', headers:{ apikey: SUPA_ANON, Authorization: 'Bearer ' + jwt, 'Content-Type':'application/json' }, body:'{}' });
-        const t = await r.json();
-        return typeof t === 'string' && arPonerSesion(t);
-      }catch(e){ return false; }
+      const r = await fetch(`${SUPA_URL}/rest/v1/rpc/ar_sesion_reclut`, { method:'POST', headers:{ apikey: SUPA_ANON, Authorization: 'Bearer ' + jwt, 'Content-Type':'application/json' }, body:'{}' });
+      if (!r.ok) throw new Error('sesion ' + r.status);
+      const f = (await r.json())[0];
+      return f && arPonerSesion(f.token) ? f.nombre : null;
     }
     const BENCHMARK_PASS = 35;
     const BENCHMARK_BORDERLINE = 28;
@@ -791,7 +791,6 @@
 
     // ===== Entrar con Google: solo Saúl (saul@auto-republic.com) =====
     // Entra como su mismo usuario de siempre ("Saul"). Los demás siguen con usuario y contraseña.
-    const GOOGLE_ALLOWED = 'saul@auto-republic.com';
     const GOOGLE_USER = 'Saul';
     let sbAuth = null;
     try {
@@ -817,11 +816,9 @@
         cleanOAuthUrl();
         const s = data && data.session;
         if (!s) return;
-        const email = ((s.user && s.user.email) || '').toLowerCase().trim();
-        if (email === GOOGLE_ALLOWED) {
-          // Mismo camino que el login con contraseña de Saúl
-          await arSesionGoogle(s.access_token);
-          currentUser = GOOGLE_USER;
+        const quien = await arSesionGoogle(s.access_token);
+        if (quien) {
+          currentUser = quien;
           localStorage.setItem('ar_rd_user', currentUser);
           enterApp();
         } else {
@@ -829,7 +826,11 @@
           const err = document.getElementById('login-error');
           err.textContent = 'Este correo no tiene acceso'; err.style.display = 'block';
         }
-      } catch (e) { cleanOAuthUrl(); }
+      } catch (e) {
+        cleanOAuthUrl();
+        const err = document.getElementById('login-error');
+        err.textContent = 'No se pudo entrar con Google. Intenta otra vez.'; err.style.display = 'block';
+      }
     }
 
     // Entrada directa desde el menu de AR (#sso=<token>): verificado con Supabase (getUser).
@@ -842,9 +843,9 @@
       try {
         const { data, error } = await sbAuth.auth.getUser(t);
         const email = ((data && data.user && data.user.email) || '').toLowerCase().trim();
-        if (!error && email === GOOGLE_ALLOWED) {
-          await arSesionGoogle(t);
-          currentUser = GOOGLE_USER;
+        const quien = !error && email ? await arSesionGoogle(t) : null;
+        if (quien) {
+          currentUser = quien;
           localStorage.setItem('ar_rd_user', currentUser);
           enterApp();
           return;
