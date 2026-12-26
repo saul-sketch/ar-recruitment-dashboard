@@ -112,3 +112,4 @@ notify pgrst, 'reload schema';
 commit;
 
 alter table public.ar_new_hire_lifecycle alter column hire_date drop default; -- it silently put "today" on people without a date
+insert into public.ar_reclut_google (email, nombre, nivel) values ('recruitment@auto-republic.com', 'Joma', 'usuario') on conflict (email) do nothing;
